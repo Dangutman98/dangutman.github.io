@@ -11,6 +11,8 @@ import {
   Phone,
   Globe2,
   Award,
+  Briefcase,
+  Users,
   BadgeCheck,
   Menu,
   X,
@@ -47,11 +49,44 @@ interface Certification {
   skills: string[];
 }
 
+interface Experience {
+  role: string;
+  company: string;
+  period: string;
+  icon: React.ReactNode;
+  points: string[];
+}
+
+const experience: Experience[] = [
+  {
+    role: "AI Engineer, Technology & Innovation",
+    company: "PwC Israel",
+    period: "November 2026 – Present",
+    icon: <Briefcase className="w-5 h-5" />,
+    points: [
+      "Develop and deploy GenAI solutions and Copilot Studio agents, from use case to adoption.",
+      "Build internal web applications with Streamlit, Power Apps and full-stack web technologies.",
+      "Automate repetitive manual processes across departments using Power Automate and UiPath.",
+      "Extract and analyze data to support decision-making and build data-driven solutions.",
+      "Guide initiatives end-to-end, from ideation and POC to pilot and deployment.",
+    ],
+  },
+  {
+    role: "Bar Operations Manager",
+    company: "Alternative Events & Weddings",
+    period: "2022 – June 2026",
+    icon: <Users className="w-5 h-5" />,
+    points: [
+      "Led bar teams, logistics, and vendor coordination at large weddings and corporate events.",
+    ],
+  },
+];
+
 const certifications: Certification[] = [
   {
     title: "AI-First Developer Bootcamp",
     issuer: "Abra",
-    issued: "2026 - Present",
+    issued: "Aug 2026",
     verifyUrl: "#",
     skills: ["AI Agents", "Architecture", "CI/CD"],
   },
@@ -94,18 +129,18 @@ const certifications: Certification[] = [
 
 const projects: Project[] = [
   {
-    title: "E2E Time Tracking System",
-    description: "Owned delivery E2E CI/CD, migrations, go-live and stabilization for a time tracking system built by a 4-developer Agile team. Debugged 4 live production failures. Shipped using AI coding agents under a spec-driven workflow.",
-    tags: ["Node.js", "TypeScript", "React", "PostgreSQL"],
-    icon: <Clock className="w-5 h-5 text-blue-500" />,
-    href: "https://github.com/AI-first-development-bootcamp-3/team-3",
-  },
-  {
     title: "Secure Botanical AI Agent",
-    description: "Engineered a serverless, hybrid RAG pipeline utilizing Groq LLMs and Pinecone. Blended dense semantic search (multilingual-e5-small) with local BM25 using Reciprocal Rank Fusion (RRF), featuring local ONNX WASM inference fallback, Docker containerization on AWS Lambda, and Terraform IaC.",
+    description: "Engineered a serverless, hybrid RAG pipeline utilizing Groq LLMs and Pinecone. Blended dense semantic search (multilingual-e5-small) with custom Hebrew-optimized BM25 using Reciprocal Rank Fusion (RRF), featuring local ONNX WASM inference fallback, Docker containerization on AWS Lambda, and Terraform IaC.",
     tags: ["AWS Lambda", "Pinecone", "Groq LLM", "RRF Hybrid Search", "ONNX WASM", "Terraform"],
     icon: <Shield className="w-5 h-5 text-emerald-500" />,
     href: "https://github.com/Dangutman98/botanical-agent",
+  },
+  {
+    title: "E2E Time Tracking System",
+    description: "Owned E2E delivery (CI/CD, migrations, go-live, stabilization) of a time-tracking system in a 4-developer Agile team. Fixed 2 live production failures. Shipped using AI coding agents under a spec-driven workflow.",
+    tags: ["Node.js", "TypeScript", "React", "PostgreSQL"],
+    icon: <Clock className="w-5 h-5 text-blue-500" />,
+    href: "https://github.com/AI-first-development-bootcamp-3/team-3",
   },
   {
     title: "AWS Secure VPC Architecture",
@@ -148,10 +183,12 @@ const coursework = [
 ];
 
 const skillCategories = [
-  { title: "Infrastructure & Tools", detail: "Linux, AWS, GCP, CloudFormation, Terraform, Docker, GitHub Actions, Jira" },
-  { title: "AI & GenAI Systems", detail: "Hybrid RAG, Pinecone Vector DB, BM25, RRF, ONNX (WASM), Groq/HF APIs, Claude, Anti-Gravity" },
-  { title: "Databases & Storage", detail: "PostgreSQL, MySQL, Amazon RDS, Pinecone, Firebase, Prisma" },
-  { title: "Programming", detail: "Node.js, Python, Bash, JavaScript, TypeScript, React, Java, C#" },
+  { title: "Infrastructure & Tools", detail: "Linux, AWS, CloudFormation, Terraform, Docker, GitHub Actions, Git, Jira" },
+  { title: "AI & GenAI Systems", detail: "Hybrid RAG, Pinecone Vector DB, BM25, RRF, ONNX (WASM), Groq/HF APIs" },
+  { title: "AI & Developer Tools", detail: "Claude, Copilot Studio, Cursor IDE, Open Code, Anti-Gravity" },
+  { title: "Automation & Low-Code", detail: "Power Automate, Power Apps, UiPath" },
+  { title: "Databases & Storage", detail: "PostgreSQL, MySQL, Amazon RDS, Pinecone, Firebase" },
+  { title: "Programming", detail: "Python, Streamlit, Bash, JavaScript, TypeScript, React, Node.js, Prisma, Java, C#" },
   { title: "Languages", detail: "Hebrew - Native, English - Proficient, Russian - Proficient" },
 ];
 
@@ -218,6 +255,7 @@ export default function App() {
 
   const navItems = [
     { label: "Overview", href: "#overview" },
+    { label: "Experience", href: "#experience" },
     { label: "Projects", href: "#projects" },
     { label: "Skills", href: "#skills" },
     { label: "Education", href: "#education" },
@@ -232,7 +270,7 @@ export default function App() {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <a href="#" className="flex items-center gap-2.5">
             <span className="w-2.5 h-2.5 rounded-full bg-zinc-900 dark:bg-zinc-100 animate-pulse" />
-            <span className="font-bold text-sm tracking-tight">dan.gutman.dev</span>
+            <span className="font-bold text-sm tracking-tight">dangutman.io</span>
           </a>
 
           {/* Desktop Nav */}
@@ -297,11 +335,11 @@ export default function App() {
                   Dan Gutman
                 </h1>
                 <h2 className="text-sm font-mono tracking-widest uppercase text-amber-600 dark:text-amber-400 mt-2 font-bold">
-                  Computer Science Graduate
+                  AI Engineer · PwC Israel
                 </h2>
                 
                 <p className="mt-6 text-sm text-stone-600 dark:text-zinc-400 leading-relaxed max-w-md">
-                  Software Engineer Graduate with a strong computer science foundation, currently specializing in AI-integrated architectures via the AI-First Bootcamp at Abra Company. Experienced in building serverless RAG systems, developing automated testing scripts, and deploying containerized services on AWS. Dedicated to delivering production-ready, resilient software pipelines and integrating modern AI technologies.
+                  AI Engineer at PwC Israel with a B.Sc. in Computer Science, turning business needs into working GenAI solutions, agents, and automations. Full-stack developer with hands-on AWS, Docker and CI/CD experience, taking projects from POC to deployment.
                 </p>
               </div>
 
@@ -369,6 +407,38 @@ export default function App() {
             </div>
 
             </div>
+        </section>
+
+        <div className="sep" />
+
+        {/* ── Section 2: Experience ───────────────────────────────────────── */}
+        <section id="experience" className="space-y-6">
+          <div className="text-center max-w-2xl mx-auto space-y-2">
+            <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight">Experience</h2>
+          </div>
+
+          <div className="space-y-6">
+            {experience.map((job) => (
+              <div key={job.company} className="bento-card p-6">
+                <div className="flex items-center gap-3 border-b border-stone-200/60 dark:border-zinc-800/60 pb-4">
+                  <div className="p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 shrink-0">
+                    {job.icon}
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-lg text-stone-900 dark:text-white">{job.role}</h3>
+                    <p className="text-xs text-zinc-600 dark:text-zinc-400 font-semibold font-mono">
+                      {job.company} · {job.period}
+                    </p>
+                  </div>
+                </div>
+                <ul className="list-disc pl-4 text-sm text-stone-600 dark:text-zinc-400 mt-4 space-y-2 leading-relaxed">
+                  {job.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </section>
 
         <div className="sep" />
@@ -490,10 +560,10 @@ export default function App() {
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
                 {[
                   { name: "Backend Systems", details: "Node.js · Python · Java · C#", icon: "💻" },
-                  { name: "Cloud & IaC", details: "AWS · GCP · Terraform · Actions", icon: "☁️" },
+                  { name: "Cloud & IaC", details: "AWS · Terraform · Actions", icon: "☁️" },
                   { name: "Containers", details: "Docker · Compose", icon: "🐳" },
-                  { name: "Automation", details: "Bash · Linux · Jira", icon: "⚙️" },
-                  { name: "AI & GenAI", details: "RAG · Claude · Anti-Gravity", icon: "🧠" },
+                  { name: "Automation", details: "Power Automate · UiPath · Bash", icon: "⚙️" },
+                  { name: "AI & GenAI", details: "RAG · Copilot Studio · Claude", icon: "🧠" },
                   { name: "Databases", details: "PostgreSQL · Prisma", icon: "🗄️" }
                 ].map((stack) => (
                   <div key={stack.name} className="p-3 rounded-lg bg-zinc-100/50 dark:bg-zinc-900/40 border border-zinc-200/40 dark:border-zinc-800/40 hover:-translate-y-0.5 transition-all">
@@ -523,7 +593,7 @@ export default function App() {
                   <div>
                     <h2 className="font-bold text-lg text-stone-900 dark:text-white">AI-First Developer Bootcamp</h2>
                     <p className="text-xs text-zinc-600 dark:text-zinc-400 font-semibold font-mono">
-                      Abra · 2026 – Present
+                      Abra · Completed August 2026
                     </p>
                   </div>
                 </div>
@@ -531,7 +601,7 @@ export default function App() {
               </div>
               <div className="space-y-4">
                 <p className="text-sm text-stone-600 dark:text-zinc-400">
-                  Specializing in AI-First development methodologies, spec-first approach, agentic coding ecosystems, and orchestrating teams of AI agents as a developer Team Lead.
+                  Built full-stack and agentic AI applications from PRDs with React, Node.js, and TypeScript, using a spec-first approach and agentic coding workflows.
                 </p>
               </div>
             </div>
@@ -546,7 +616,7 @@ export default function App() {
                 <div>
                   <h2 className="font-bold text-lg text-stone-900 dark:text-white">B.Sc. Computer Science</h2>
                   <p className="text-xs text-zinc-600 dark:text-zinc-400 font-semibold font-mono">
-                    Ruppin Academic Center · Graduate (2022 – 2026)
+                    Ruppin Academic Center · Graduated October 2026
                   </p>
                 </div>
               </div>
@@ -638,7 +708,7 @@ export default function App() {
             </span>
             <h2 className="text-3xl font-extrabold tracking-tight">Let&apos;s Connect</h2>
             <p className="text-sm text-stone-600 dark:text-zinc-400">
-              Open to entry-level software engineering, backend, cloud database, AI engineering/development, or automation roles. Also open to summer internships.
+              Want to talk about GenAI, agents, automation, or one of my projects? Get in touch.
             </p>
           </div>
 

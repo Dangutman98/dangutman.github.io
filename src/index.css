@@ -155,3 +155,8 @@ body {
 .nav-link:hover::after {
   width: 100%;
 }
+
+/* Keep section headings clear of the sticky navbar */
+section[id] {
+  scroll-margin-top: 6rem;
+}
